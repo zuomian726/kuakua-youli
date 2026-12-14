@@ -1,5 +1,7 @@
 # 夸夸有理！
 
+**[立即试玩](https://zuomian726.github.io/kuakua-youli/play/)**　·　[游戏介绍](https://zuomian726.github.io/kuakua-youli/)　·　[配音试听](https://zuomian726.github.io/kuakua-youli/#try)　·　[游戏实景](https://zuomian726.github.io/kuakua-youli/#how)
+
 ![金牌奖杯、大喇叭和平底锅为你喝彩](cover.png)
 
 > 侦探社接到匿名举报，说你今天又在无证散发可爱。
@@ -8,9 +10,9 @@
 
 ## 打开就能玩
 
-下载仓库并解压，用浏览器打开 [介绍页](docs/index.html)。七个头像各有五句试听，点击任意一种配音就能听，再点同一个按钮可以停止。点击「立即试玩」进入完整游戏。
+打开 [介绍页](https://zuomian726.github.io/kuakua-youli/)，选择想夸的人。七个头像各有五句试听，点击任意一种配音就能听，再点同一个按钮可以停止。点击「立即试玩」进入完整游戏。
 
-只想带走游戏时，点击介绍页的「下载离线版」，或单独保存 [docs/play/index.html](docs/play/index.html)。该文件已打包全部台词、插画、动画、音效和内置音库。
+想离线玩，点击介绍页的「下载离线版」，或下载仓库并解压，用浏览器打开 [docs/play/index.html](docs/play/index.html)。该文件已打包全部台词、插画、动画、音效和内置音库。
 
 | 玩法 | 内容 | 句数 |
 | --- | --- | ---: |
