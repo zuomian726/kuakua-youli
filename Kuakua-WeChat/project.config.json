@@ -1,0 +1,12 @@
+{
+  "description": "夸夸有理！原创竖屏微信小游戏",
+  "compileType": "game",
+  "appid": "touristappid",
+  "projectname": "Kuakua-Youli",
+  "setting": {
+    "es6": true,
+    "minified": true,
+    "urlCheck": true,
+    "postcss": false
+  }
+}
