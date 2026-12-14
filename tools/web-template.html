@@ -5,13 +5,40 @@
 <title>夸夸有理！</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html,body{margin:0;background:#fff8e5;width:100%;height:100%;overflow:hidden;touch-action:none;overscroll-behavior:none;user-select:none;-webkit-user-select:none}canvas,#buttons{display:block;width:100%;height:100%;position:absolute;inset:0}#buttons{pointer-events:none}button{pointer-events:none;background:none;position:absolute;border:none;border-radius:18px;color:transparent;font-size:0}button:focus-visible{outline:4px solid #1b65b7;outline-offset:3px}#safe{position:absolute;top:env(safe-area-inset-top);bottom:env(safe-area-inset-bottom)}
+#loading{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:16px;text-align:center;color:#292335;font:700 16px/1.4 system-ui,"PingFang SC",sans-serif;background-color:#fff8e5;background-image:linear-gradient(#eedfb380 1px,transparent 1px),linear-gradient(90deg,#eedfb380 1px,transparent 1px);background-size:28px 28px}
+#loading b{font-size:clamp(32px,9vw,48px);font-weight:900;letter-spacing:.025em;text-shadow:2px 3px #ffcf32;transform:rotate(-4deg);margin-bottom:4px}
+#loading b span{color:#ff624f}
+#loading progress{appearance:none;-webkit-appearance:none;border:3px solid #292335;border-radius:20px;overflow:hidden;background:#fffef8;box-shadow:2px 3px #292335;width:min(76vw,300px);height:22px}
+#loading progress::-webkit-progress-bar{background:#fffef8}
+#loading progress::-webkit-progress-value{background:#ffcf32}
+#loading progress::-moz-progress-bar{background:#ffcf32}
+#loading small{font-variant-numeric:tabular-nums;font-size:15px}
 </style>
 <canvas id="game" aria-label="夸夸有理！"></canvas><div id="buttons"></div>
 <div id="safe"></div><span id="line" aria-live="polite" style="position:absolute;clip-path:inset(50%)"></span>
+<div id="loading">
+  <b>夸夸有理<span>！</span></b>
+  <label for="received">正在准备 5,500 句夸夸</label>
+  <progress id="received" value="0" max="100"></progress>
+  <small id="percent" aria-hidden="true">0%</small>
+</div>
+<script>
+let kkBoot = {
+  voices:{male:[],female:[]}, modules:{}, sounds:{},
+  advance(percent){
+    document.getElementById('received').value=percent
+    document.getElementById('percent').textContent=percent+'%'
+  }
+}
+</script>
+<!--BUNDLE-->
 <script>
 (function(){
 'use strict'
-const modules={}, cached={}
+const {modules, sounds:soundData, voices}=kkBoot
+const embeddedVoices={male:voices.male.join(''),female:voices.female.join('')}
+voices.male.length=voices.female.length=0
+const cached={}
 function require(key){
   if(!cached[key]){
     const module={exports:{}}
@@ -20,7 +47,12 @@ function require(key){
   }
   return cached[key].exports
 }
-/*BUNDLE*/
+require('./voice-bank').setLoader(name=>{
+  const raw=atob(embeddedVoices[name])
+  const out=new Uint8Array(raw.length)
+  for(let i=0;i<raw.length;i++)out[i]=raw.charCodeAt(i)
+  return out
+})
 const canvas=document.getElementById('game')
 const buttons=document.getElementById('buttons')
 const safe=document.getElementById('safe')
@@ -180,7 +212,12 @@ function frame(t){
   requestAnimationFrame(frame)
 }
 resize()
-requestAnimationFrame(frame)
+kkBoot.advance(100)
+kkBoot=null
+requestAnimationFrame(t=>{
+  frame(t)
+  document.getElementById('loading').remove()
+})
 })()
 </script>
 </html>

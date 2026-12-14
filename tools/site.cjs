@@ -63,10 +63,10 @@ ${source}
 fs.mkdirSync(media, {recursive:true})
 write('art.js', `const art = ${moduleSource('art')}
 const portraits = ${moduleSource('portraits', "{'./art':art}")}
-window.KK = {drawing:art.drawing, makePortraits:portraits.makePortraits}`)
+window.KK = {drawing:art.drawing, makePortraits:portraits.makePortraits}
+window.kkSamples = ${JSON.stringify(samples)}`)
 
-write('preview.js', `window.kkSamples = ${JSON.stringify(samples)}
-const subset = ${JSON.stringify(subset)}
+write('preview.js', `const subset = ${JSON.stringify(subset)}
 const clips = ${JSON.stringify(clips)}
 subset.bytes = (name, n) => Uint8Array.from(atob(clips[name][n]), ch => ch.charCodeAt(0))
 window.demoVoice = ${moduleSource('voice', "{'./voice-bank':subset}")}`)

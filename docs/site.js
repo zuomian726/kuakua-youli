@@ -104,6 +104,7 @@ function start() {
   }
 }
 start()
+pick('.cheer').hidden = false
 new IntersectionObserver(start).observe(cast)
 motion.addEventListener('change',start)
 for (const canvas of all('[data-actor]')) {
@@ -111,18 +112,38 @@ for (const canvas of all('[data-actor]')) {
   pens(canvas).actor(i,101,84,1.06,1.3,9,i===3 ? -.13 : .14)
 }
 
-// 试听只用游戏自带音库，无需网络语音服务。
-const player = demoVoice.player(
-  () => new (window.AudioContext || window.webkitAudioContext)(),
-  (data, finish) => {
-    const url = URL.createObjectURL(new Blob([data],{type:'audio/wav'}))
-    const audio = new Audio(url)
-    audio.onended = () => finish(true)
-    audio.onerror = () => finish(false)
-    audio.play().catch(() => finish(false))
-    return () => { audio.pause(); URL.revokeObjectURL(url) }
+// 先画角色和展示台词。网络慢时，等待音库的同时也能选人、换句和复制。
+let player, context, loading = false
+function playWav(data, finish) {
+  const url = URL.createObjectURL(new Blob([data],{type:'audio/wav'}))
+  const audio = new Audio(url)
+  audio.onended = () => finish(true)
+  audio.onerror = () => finish(false)
+  audio.play().catch(() => finish(false))
+  return () => { audio.pause(); URL.revokeObjectURL(url) }
+}
+function loadVoices() {
+  if (loading || player) return
+  loading = true
+  const script = document.createElement('script')
+  script.async = true
+  script.src = 'media/preview.js'
+  script.onerror = () => {
+    loading = false
+    script.remove()
+    if (playing !== -1) {
+      stop()
+      statusText.textContent = '音库加载失败，请再点一次声线重试。'
+    }
   }
-)
+  script.onload = () => {
+    if (!window.demoVoice) return script.onerror()
+    loading = false
+    player = demoVoice.player(() => context, playWav)
+    if (playing !== -1) playCurrent()
+  }
+  document.head.append(script)
+}
 const choices = ['自己','媳妇','老公','孩子','老板','同事','老师']
 const colors = ['#ffdf75','#ffc5d5','#bde3ff','#ffe497','#ded1ff','#bcefd6','#ffd2ad']
 const indexes = choices.map(() => 0)
@@ -132,7 +153,8 @@ let person = 0, playing = -1, copyTimer
 const current = () => kkSamples[person][indexes[person]]
 
 function stop() {
-  player.stopReading()
+  if (player) player.stopReading()
+  else statusText.textContent = ''
   if (playing !== -1) voices[playing].setAttribute('aria-pressed', 'false')
   playing = -1
 }
@@ -143,7 +165,20 @@ function speak(mode) {
   if (same) return
   playing = mode
   voices[mode].setAttribute('aria-pressed', 'true')
-  player.read(current(), mode, ok => {
+  // 在点按时激活移动端音频，保留音库就绪前的播放或取消操作。
+  try {
+    if (!context || context.state === 'closed') context = new (window.AudioContext || window.webkitAudioContext)()
+    if (context.state === 'suspended') context.resume().catch(() => {})
+  } catch {}
+  if (player) playCurrent()
+  else {
+    statusText.textContent = '正在加载配音，准备好后就会播放。再点一次可取消。'
+    loadVoices()
+  }
+}
+function playCurrent() {
+  statusText.textContent = ''
+  player.read(current(), playing, ok => {
     stop()
     if (!ok) statusText.textContent = '声音没能播放，请检查浏览器的音频权限后重试。'
   })
@@ -189,6 +224,7 @@ choices.forEach((name,i) => {
   pick('#people').append(btn)
 })
 update()
+loadVoices()
 pick('#change').onclick = () => {
   indexes[person] = (indexes[person] + 1) % kkSamples[person].length
   update()
