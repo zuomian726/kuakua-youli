@@ -62,6 +62,11 @@ h1 svg {position:absolute;bottom:-.23em;left:.1em;width:90%;transform:rotate(-1d
 .headline p {font-size:clamp(17px,1.6vw,21px);line-height:1.85;font-weight:600;letter-spacing:.018em}
 .headline p b {font-size:1.16em;font-weight:900;font-family:system-ui,sans-serif;background:linear-gradient(transparent 65%,#ffdc59 65% 94%,transparent 94%)}
 .actions {gap:20px;margin-top:32px}
+.ios {display:flex;align-items:center;gap:16px;margin-top:24px}
+.ios .store {background:var(--ink);color:var(--white);font-size:17px;padding-inline:1.2em;min-height:46px;box-shadow:2px 3px var(--sun)}
+.store .ico {width:1em;height:1em}
+#ios-note {font-size:13px;line-height:1.6;text-align:left;white-space:nowrap}
+#ios-note::first-line {font-weight:800;font-size:15px}
 .art {position:relative;width:106%;margin-left:-2%;pointer-events:none}
 #cast {width:100%}
 .cheer {position:absolute;left:63%;top:13.7%;width:26%;font-weight:900;font-size:clamp(20px,2.45vw,33px);line-height:1;transform:rotate(9deg);text-align:center;-webkit-text-stroke:1px}
@@ -140,6 +145,8 @@ footer .brand img {width:36px}
   .headline {padding-left:0}
   .headline p {font-size:clamp(14px,2vw,16px)}
   .btn, .btn.primary {padding:0 1.25em; font-size:17px;min-height:50px}
+  .ios {gap:13px}
+  .ios .store {font-size:16px;padding-inline:.9em}
   .bar {min-height:68px}
   nav {gap:24px}
   .voices {gap:10px}
@@ -164,6 +171,7 @@ footer .brand img {width:36px}
   .actions {justify-content:center;margin-top:22px;gap:17px}
   .actions .btn {font-size:17px;min-height:50px;padding:0 1.3em}
   .actions .btn.primary {padding:0 1.55em}
+  .ios {justify-content:center;margin-top:21px}
   .art {width:min(106%,445px);margin:14px 0 -6px}
   .cheer {font-size:min(4.9vw,22px);-webkit-text-stroke:.6px}
   .wave {height:29px;width:190%;left:-45%}
@@ -203,6 +211,11 @@ footer .brand img {width:36px}
   footer .bar {font-size:13px;gap:14px}
   footer .brand {font-size:16px}
   footer .brand img {width:28px}
+}
+@media(max-width:370px), (min-width:701px) and (max-width:880px) {
+  .ios {gap:10px}
+  .ios .store {padding-inline:.7em;font-size:15px}
+  #ios-note::first-line {font-size:13px}
 }
 @media(max-width:370px) {
   .actions .btn, .actions .btn.primary {padding-inline:1.1em}

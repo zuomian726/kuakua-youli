@@ -1,6 +1,6 @@
 # 夸夸有理！
 
-**[立即试玩](https://zuomian726.github.io/kuakua-youli/play/)**　·　[游戏介绍](https://zuomian726.github.io/kuakua-youli/)　·　[配音试听](https://zuomian726.github.io/kuakua-youli/#try)　·　[游戏实景](https://zuomian726.github.io/kuakua-youli/#how)
+**[App Store 免费下载](https://apps.apple.com/app/id6847389127)**　·　**[在线试玩](https://zuomian726.github.io/kuakua-youli/play/)**　·　[游戏介绍](https://zuomian726.github.io/kuakua-youli/)　·　[配音试听](https://zuomian726.github.io/kuakua-youli/#try)　·　[游戏实景](https://zuomian726.github.io/kuakua-youli/#how)
 
 ![金牌奖杯、大喇叭和平底锅为你喝彩](cover.png)
 
@@ -9,6 +9,8 @@
 一款会说话的中文小游戏。挑一个人和一件小事，听一声夸奖。也可以在莫名其妙被批评、好心帮忙没人谢，或者单纯想被夸的时候，把好话留给自己。
 
 ## 打开就能玩
+
+**iPhone 和 iPad**　下载后可以离线听完 5,500 句夸夸，无需注册。中国大陆商店暂未上架，可直接[用浏览器试玩](https://zuomian726.github.io/kuakua-youli/play/)。[使用帮助与隐私政策](https://zuomian726.github.io/kuakua-support/)
 
 打开 [介绍页](https://zuomian726.github.io/kuakua-youli/)，选择想夸的人。七个头像各有五句试听，点击任意一种配音就能听，再点同一个按钮可以停止。点击「立即试玩」进入完整游戏。
 
@@ -33,7 +35,7 @@
 
 - 三种搞笑配音为尖叫鸡、霸总低音和漏电机器人。自然男声和自然女声各有独立音库。游戏中可以切换声线、开启自动朗读，或在收藏夹里再听一次。
 - 介绍页和微信版使用内置音库。完整网页版优先使用设备上可用的匹配普通话声音，无法使用时自动切回内置音库。内置音库按音节合成，个别字音和停顿可能略生硬。
-- 进度、收藏、荣誉和声音偏好保存在本机。更换设备、浏览器、网址或本地文件路径，可能无法读到原存档。微信与网页分别保存。
+- 进度、收藏、荣誉和声音偏好保存在本机。更换设备、浏览器、网址或本地文件路径，可能无法读到原存档。iOS 版、微信版和网页版各自保存，进度不互通。
 
 ## 开发与自检
 
