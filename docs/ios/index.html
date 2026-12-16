@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="apple-itunes-app" content="app-id=6847389127">
+  <meta name="theme-color" content="#fff8e5">
+  <title>夸夸有理！ · App Store</title>
+  <meta name="description" content="免费下载 iPhone 和 iPad 版，或直接在线玩。KuaKua: Mandarin Compliments for iPhone, iPad and the web.">
+  <link rel="icon" href="icon.svg">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <nav>
+    <a href="../" data-en="← About KuaKua">← 应用介绍</a>
+    <a id="lang" href="?lang=en" lang="en" hreflang="en">English</a>
+  </nav>
+  <main>
+    <header>
+      <img src="icon.svg" width="104" height="104" alt="">
+      <div>
+        <h1 data-en="KuaKua">夸夸有理！</h1>
+        <p data-en="5,500 spoken compliments in Mandarin">5,500 句夸夸，随时听一句。</p>
+        <small data-en="Free on iPhone &amp; iPad · Works offline">iPhone 和 iPad 免费下载 · 支持离线</small>
+      </div>
+    </header>
+    <section aria-labelledby="stores">
+      <h2 id="stores" data-en="Open your App Store">选择你的 App Store 地区</h2>
+      <p class="scan" data-en="Click a store or scan its code with your iPhone or iPad.">点击商店，或用 iPhone、iPad 相机扫码。</p>
+      <div class="links">
+        <a href="https://apps.apple.com/us/app/kuakua-mandarin-compliments/id6847389127" target="_blank" rel="noopener">
+          <img src="us.png" alt="" width="176" height="176">
+          <span data-en="United States">美国</span>
+        </a>
+        <a href="https://apps.apple.com/hk/app/%E5%A4%B8%E5%A4%B8%E6%9C%89%E7%90%86/id6847389127" target="_blank" rel="noopener">
+          <img src="hk.png" alt="" width="176" height="176">
+          <span data-en="Hong Kong">中国香港</span>
+        </a>
+        <a href="https://apps.apple.com/tw/app/%E5%A4%B8%E5%A4%B8%E6%9C%89%E7%90%86/id6847389127" target="_blank" rel="noopener">
+          <img src="tw.png" alt="" width="176" height="176">
+          <span data-en="Taiwan">中国台湾</span>
+        </a>
+      </div>
+      <p class="hint" data-en="Another region or sent to Today? Search the App Store on your device. Availability depends on your Apple Account region.">其他地区或跳到了「Today」？请在设备的 App Store 搜索下方名称。能否下载取决于 Apple 账户的商店地区。</p>
+      <div class="search">
+        <strong id="name" data-en="KuaKua: Mandarin Compliments">夸夸有理</strong>
+        <button type="button" hidden aria-live="polite" data-en="Copy name">复制名称</button>
+      </div>
+    </section>
+    <footer>
+      <p data-en="Not on the mainland China App Store yet. You can still play in Mandarin online.">中国大陆商店暂未上架，可以直接玩网页版。</p>
+      <a href="../play/" data-en="Play in your browser">直接玩网页版</a>
+    </footer>
+  </main>
+  <script>
+    const english = new URLSearchParams(location.search).get('lang') === 'en'
+    if (english) {
+      document.documentElement.lang = 'en'
+      document.title = 'KuaKua: Mandarin Compliments · App Store'
+      document.querySelectorAll('[data-en]').forEach(el => { el.textContent = el.dataset.en })
+      const link = document.querySelector('#lang')
+      link.lang = link.hreflang = 'zh-CN'
+      link.href = '?lang=zh'
+      link.textContent = '中文'
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      const button = document.querySelector('button')
+      const label = button.textContent
+      const keyword = document.querySelector('#name')
+      let timer
+      button.hidden = false
+      button.addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText(keyword.textContent)
+          button.textContent = english ? 'Copied!' : '已复制'
+        } catch {
+          const selection = window.getSelection()
+          selection.selectAllChildren(keyword)
+          button.textContent = english ? 'Copy manually' : '请手动复制'
+        }
+        clearTimeout(timer)
+        timer = setTimeout(() => { button.textContent = label }, 2300)
+      })
+    }
+  </script>
+</body>
+</html>

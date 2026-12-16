@@ -1,6 +1,6 @@
 # 夸夸有理！
 
-**[App Store 免费下载](https://apps.apple.com/app/id6847389127)**　·　**[在线试玩](https://zuomian726.github.io/kuakua-youli/play/)**　·　[游戏介绍](https://zuomian726.github.io/kuakua-youli/)　·　[配音试听](https://zuomian726.github.io/kuakua-youli/#try)　·　[游戏实景](https://zuomian726.github.io/kuakua-youli/#how)
+**[App Store 下载与扫码](https://zuomian726.github.io/kuakua-youli/ios/)**　·　**[在线试玩](https://zuomian726.github.io/kuakua-youli/play/)**　·　[游戏介绍](https://zuomian726.github.io/kuakua-youli/)　·　[配音试听](https://zuomian726.github.io/kuakua-youli/#try)　·　[游戏实景](https://zuomian726.github.io/kuakua-youli/#how)
 
 ![金牌奖杯、大喇叭和平底锅为你喝彩](cover.png)
 
@@ -10,7 +10,9 @@
 
 ## 打开就能玩
 
-**iPhone 和 iPad**　下载后可以离线听完 5,500 句夸夸，无需注册。中国大陆商店暂未上架，可直接[用浏览器试玩](https://zuomian726.github.io/kuakua-youli/play/)。[使用帮助与隐私政策](https://zuomian726.github.io/kuakua-support/)
+**iPhone 和 iPad**　[美国商店](https://apps.apple.com/us/app/kuakua-mandarin-compliments/id6847389127) · [中国香港商店](https://apps.apple.com/hk/app/%E5%A4%B8%E5%A4%B8%E6%9C%89%E7%90%86/id6847389127) · [中国台湾商店](https://apps.apple.com/tw/app/%E5%A4%B8%E5%A4%B8%E6%9C%89%E7%90%86/id6847389127)。免费下载后可离线听完 5,500 句夸夸，无需注册。
+
+如果点开后只看到 Today，请在已上架地区的 App Store 直接搜 `夸夸有理` 或 `KuaKua: Mandarin Compliments`。中国大陆商店暂未上架，可直接[用浏览器试玩](https://zuomian726.github.io/kuakua-youli/play/)。[使用帮助与隐私政策](https://zuomian726.github.io/kuakua-support/)
 
 打开 [介绍页](https://zuomian726.github.io/kuakua-youli/)，选择想夸的人。七个头像各有五句试听，点击任意一种配音就能听，再点同一个按钮可以停止。点击「立即试玩」进入完整游戏。
 
